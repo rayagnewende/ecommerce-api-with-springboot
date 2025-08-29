@@ -1,6 +1,8 @@
 package com.ecommerce.app.controller;
 
 import com.ecommerce.app.model.Category;
+import com.ecommerce.app.service.CategoryService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -11,16 +13,21 @@ import java.util.List;
 
 @RestController
 public class CategoryController {
-    private List<Category> categories = new ArrayList<>();
+    @Autowired
+    private CategoryService categoryService;
+
+    public CategoryController(CategoryService categoryService) {
+        this.categoryService = categoryService;
+    }
 
     @GetMapping("/api/public/categories")
     public List<Category> getAllCategories(){
-      return this.categories;
+      return categoryService.getAllCategories();
     }
 
     @PostMapping("/api/public/categories")
     public String  createCategory(@RequestBody Category category){
-        categories.add(category);
+        categoryService.createCategory(category);
         return "categorie créée avec succès";
     }
 }
