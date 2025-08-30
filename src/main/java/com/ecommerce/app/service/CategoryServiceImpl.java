@@ -1,15 +1,18 @@
 package com.ecommerce.app.service;
 
 import com.ecommerce.app.model.Category;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class CategoryServiceImpl implements CategoryService{
     private List<Category> categories = new ArrayList<>();
-
+    private Long nextId = 1L;
     @Override
     public List<Category> getAllCategories() {
         return categories ;
@@ -17,7 +20,40 @@ public class CategoryServiceImpl implements CategoryService{
 
     @Override
     public void createCategory(Category category) {
+        category.setCategoryId(nextId++);
         categories.add(category);
+
+    }
+
+    @Override
+    public String deleteCategory(Long categoryId) {
+        Category category = categories.stream()
+                      .filter( category1 -> category1.getCategoryId().equals(categoryId))
+                .findFirst().orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "LA RESSOURCE N'A PAS ETE TROUVÉ"));
+
+        if(category == null)
+        {
+            return "l'Id de la catégorie n'a pas été trouvé";
+        }
+        categories.remove(category);
+        return "la categorie dont l'ID est :" + categoryId + " a été supprimé avec succès" ;
+
+    }
+
+    @Override
+    public Category updateCategory(Category category, Long categoryId) {
+        Optional<Category> optionalCategory = categories.stream()
+                .filter( category1 -> category1.getCategoryId().equals(categoryId))
+                .findFirst();
+
+        if(optionalCategory.isPresent())
+        {
+           Category existingCategory = optionalCategory.get();
+           existingCategory.setCategoryName(category.getCategoryName());
+           return existingCategory;
+        }else {
+            throw  new ResponseStatusException(HttpStatus.NOT_FOUND, "LA RESSOURCE N'A PAS ETE TROUVÉ");
+        }
 
     }
 }
