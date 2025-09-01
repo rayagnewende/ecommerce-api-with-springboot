@@ -1,5 +1,6 @@
 package com.ecommerce.app.service;
 
+import com.ecommerce.app.exceptions.ResourceNotFoundException;
 import com.ecommerce.app.model.Category;
 import com.ecommerce.app.repository.CategoryRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -34,7 +35,7 @@ public class CategoryServiceImpl implements CategoryService{
     public String deleteCategory(Long categoryId) {
         Optional<Category> categoryOptional = categoryRepository.findById(categoryId);
         Category category = categoryOptional
-                           .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "LA RESSOURCE N'A PAS ETE TROUVÉ"));
+                           .orElseThrow(() -> new ResourceNotFoundException("Category", "CategoryId",categoryId));
         categoryRepository.delete(category);
         return "la categorie dont l'ID est :" + categoryId + " a été supprimé avec succès" ;
 
@@ -44,7 +45,7 @@ public class CategoryServiceImpl implements CategoryService{
     public Category updateCategory(Category category, Long categoryId) {
         Optional<Category> categoryOptional = categoryRepository.findById(categoryId);
         Category modifiedCategory = categoryOptional
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "LA RESSOURCE N'A PAS ETE TROUVÉ"));
+                .orElseThrow(() -> new ResourceNotFoundException("Category", "CategoryId",categoryId));
         category.setCategoryId(categoryId);
         Category newCategory = categoryRepository.save(category);
         return newCategory;
