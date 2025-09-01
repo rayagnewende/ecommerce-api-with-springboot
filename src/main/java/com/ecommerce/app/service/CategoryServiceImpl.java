@@ -1,5 +1,6 @@
 package com.ecommerce.app.service;
 
+import com.ecommerce.app.exceptions.APIException;
 import com.ecommerce.app.exceptions.ResourceNotFoundException;
 import com.ecommerce.app.model.Category;
 import com.ecommerce.app.repository.CategoryRepository;
@@ -27,7 +28,11 @@ public class CategoryServiceImpl implements CategoryService{
 
     @Override
     public void createCategory(Category category) {
-       // category.setCategoryId(nextId++);
+      Category saveCategory = categoryRepository.findByCategoryName(category.getCategoryName());
+      if(saveCategory != null)
+      {
+          throw new APIException("la categorie avec le nom" + category.getCategoryName() + "existe déjà!");
+      }
         categoryRepository.save(category);
     }
 
