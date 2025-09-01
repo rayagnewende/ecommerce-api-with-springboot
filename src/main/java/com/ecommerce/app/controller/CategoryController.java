@@ -2,6 +2,7 @@ package com.ecommerce.app.controller;
 
 import com.ecommerce.app.model.Category;
 import com.ecommerce.app.service.CategoryService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -27,9 +28,9 @@ public class CategoryController {
     }
 
     @PostMapping("/api/public/categories")
-    public ResponseEntity<String> createCategory(@RequestBody Category category){
+    public ResponseEntity<String> createCategory(@Valid  @RequestBody Category category){
             categoryService.createCategory(category);
-            return new ResponseEntity<>("categorie créée avec succès", HttpStatus.OK);
+            return new ResponseEntity<>("categorie créée avec succès", HttpStatus.CREATED);
 
     }
     @DeleteMapping("/api/admin/categories/{categoryId}")
