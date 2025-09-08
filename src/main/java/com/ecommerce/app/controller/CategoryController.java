@@ -1,6 +1,7 @@
 package com.ecommerce.app.controller;
 
 import com.ecommerce.app.model.Category;
+import com.ecommerce.app.payload.CategoryDTO;
 import com.ecommerce.app.payload.CategoryResponse;
 import com.ecommerce.app.service.CategoryService;
 import jakarta.validation.Valid;
@@ -29,9 +30,9 @@ public class CategoryController {
     }
 
     @PostMapping("/api/public/categories")
-    public ResponseEntity<String> createCategory(@Valid  @RequestBody Category category){
-            categoryService.createCategory(category);
-            return new ResponseEntity<>("categorie créée avec succès", HttpStatus.CREATED);
+    public ResponseEntity<CategoryDTO> createCategory(@Valid  @RequestBody CategoryDTO categoryDTO){
+           CategoryDTO saveCategoryDTO = categoryService.createCategory(categoryDTO);
+            return new ResponseEntity<>(saveCategoryDTO, HttpStatus.CREATED);
 
     }
     @DeleteMapping("/api/admin/categories/{categoryId}")

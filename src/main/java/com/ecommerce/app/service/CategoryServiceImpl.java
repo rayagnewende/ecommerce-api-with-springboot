@@ -41,13 +41,15 @@ public class CategoryServiceImpl implements CategoryService{
     }
 
     @Override
-    public void createCategory(Category category) {
-      Category saveCategory = categoryRepository.findByCategoryName(category.getCategoryName());
-      if(saveCategory != null)
+    public CategoryDTO createCategory(CategoryDTO categoryDTO) {
+        Category category = modelMapper.map(categoryDTO, Category.class);
+      Category dbCategoryFound = categoryRepository.findByCategoryName(category.getCategoryName());
+      if(dbCategoryFound != null)
       {
           throw new APIException("la categorie avec le nom" + category.getCategoryName() + "existe déjà!");
       }
-        categoryRepository.save(category);
+        Category saveCategory = categoryRepository.save(category);
+       return modelMapper.map(saveCategory,CategoryDTO.class );
     }
 
     @Override
