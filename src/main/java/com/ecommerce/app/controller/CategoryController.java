@@ -1,5 +1,7 @@
 package com.ecommerce.app.controller;
 
+import com.ecommerce.app.config.AppConfig;
+import com.ecommerce.app.config.AppConstants;
 import com.ecommerce.app.model.Category;
 import com.ecommerce.app.payload.CategoryDTO;
 import com.ecommerce.app.payload.CategoryResponse;
@@ -24,8 +26,10 @@ public class CategoryController {
     }
 
     @GetMapping("/api/public/categories")
-    public ResponseEntity<CategoryResponse> getAllCategories(){
-       CategoryResponse categories = categoryService.getAllCategories();
+    public ResponseEntity<CategoryResponse> getAllCategories(
+            @RequestParam(name = "pageNumber", defaultValue = AppConstants.PAGE_NUMBER) Integer pageNumber,
+            @RequestParam(name = "pageSize", defaultValue = AppConstants.PAGE_SIZE) Integer pageSize){
+       CategoryResponse categories = categoryService.getAllCategories(pageNumber,pageSize);
         return new ResponseEntity<>(categories, HttpStatus.OK);
     }
 
@@ -36,14 +40,14 @@ public class CategoryController {
 
     }
     @DeleteMapping("/api/admin/categories/{categoryId}")
-    public ResponseEntity<String> deleteCategory(@PathVariable Long categoryId){
-          String status = categoryService.deleteCategory(categoryId);
-          return new ResponseEntity<>(status, HttpStatus.OK);
+    public ResponseEntity<CategoryDTO> deleteCategory(@PathVariable Long categoryId){
+        CategoryDTO saveCategoryDTO = categoryService.deleteCategory(categoryId);
+          return new ResponseEntity<>(saveCategoryDTO, HttpStatus.OK);
     }
 
     @PutMapping("/api/admin/categories/{categoryId}")
-    public ResponseEntity<String> updateCategory(@Valid @RequestBody Category category , @PathVariable Long categoryId){
-            Category newCategory = categoryService.updateCategory(category,categoryId);
-            return new ResponseEntity<>("La catégorie avec l'id:" + categoryId + "a été modifiée avec succès", HttpStatus.OK);
+    public ResponseEntity<CategoryDTO> updateCategory(@Valid @RequestBody CategoryDTO categoryDTO , @PathVariable Long categoryId){
+            CategoryDTO newCategoryDTO = categoryService.updateCategory(categoryDTO,categoryId);
+            return new ResponseEntity<>(newCategoryDTO, HttpStatus.OK);
     }
 }
