@@ -3,7 +3,10 @@ package com.ecommerce.app.service;
 import com.ecommerce.app.exceptions.APIException;
 import com.ecommerce.app.exceptions.ResourceNotFoundException;
 import com.ecommerce.app.model.Category;
+import com.ecommerce.app.payload.CategoryDTO;
+import com.ecommerce.app.payload.CategoryResponse;
 import com.ecommerce.app.repository.CategoryRepository;
+import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -19,11 +22,22 @@ public class CategoryServiceImpl implements CategoryService{
    // private Long nextId = 1L;
     @Autowired
     private CategoryRepository categoryRepository;
-
+     @Autowired
+    private ModelMapper modelMapper ;
 
     @Override
-    public List<Category> getAllCategories() {
-        return categoryRepository.findAll();
+    public CategoryResponse getAllCategories() {
+        List<Category> categories = categoryRepository.findAll();
+        if(categories.isEmpty())
+        {
+            throw new APIException("Il n'existe pas encore de catégories");
+        }
+        List<CategoryDTO> categoryDTOS = categories.stream()
+                .map( category -> modelMapper.map(category,CategoryDTO.class))
+                .toList();
+        CategoryResponse categoryResponse = new CategoryResponse();
+        categoryResponse.setContent(categoryDTOS);
+        return categoryResponse;
     }
 
     @Override
