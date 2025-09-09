@@ -1,5 +1,4 @@
 package com.ecommerce.app.service;
-
 import com.ecommerce.app.exceptions.APIException;
 import com.ecommerce.app.exceptions.ResourceNotFoundException;
 import com.ecommerce.app.model.Category;
@@ -11,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -30,8 +30,12 @@ public class CategoryServiceImpl implements CategoryService{
     private ModelMapper modelMapper ;
 
     @Override
-    public CategoryResponse getAllCategories(Integer pageNumber, Integer pageSize) {
-        Pageable pageDetails = PageRequest.of(pageNumber, pageSize);
+    public CategoryResponse getAllCategories(Integer pageNumber, Integer pageSize, String sortBy,String  sortOrder) {
+        Sort sortAndOrderBy = sortOrder.equalsIgnoreCase("asc")
+                                    ? Sort.by(sortBy).ascending()
+                                     : Sort.by(sortBy).descending();
+
+        Pageable pageDetails = PageRequest.of(pageNumber, pageSize,sortAndOrderBy);
         Page<Category> categoryPage = categoryRepository.findAll(pageDetails);
         List<Category> categories = categoryPage.getContent();
         if(categories.isEmpty())

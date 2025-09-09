@@ -27,9 +27,12 @@ public class CategoryController {
 
     @GetMapping("/api/public/categories")
     public ResponseEntity<CategoryResponse> getAllCategories(
-            @RequestParam(name = "pageNumber", defaultValue = AppConstants.PAGE_NUMBER) Integer pageNumber,
-            @RequestParam(name = "pageSize", defaultValue = AppConstants.PAGE_SIZE) Integer pageSize){
-       CategoryResponse categories = categoryService.getAllCategories(pageNumber,pageSize);
+            @RequestParam(name = "pageNumber", defaultValue = AppConstants.PAGE_NUMBER, required = false) Integer pageNumber,
+            @RequestParam(name = "pageSize", defaultValue = AppConstants.PAGE_SIZE, required = false) Integer pageSize,
+            @RequestParam(name = "sortBy", defaultValue = AppConstants.SORT_CATEGORIES_BY, required = false) String sortBy,
+            @RequestParam(name = "sortBy", defaultValue = AppConstants.ORDER_BY) String orderBy
+            ){
+       CategoryResponse categories = categoryService.getAllCategories(pageNumber,pageSize,sortBy, orderBy);
         return new ResponseEntity<>(categories, HttpStatus.OK);
     }
 
