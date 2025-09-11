@@ -1,12 +1,12 @@
 #  API RESTful E-commerce — Java Spring Boot  
 
----
 
 ##  Description  
-Cette API e-commerce développée en **Java 17** avec **Spring Boot** fournit une solution **robuste, sécurisée et évolutive** pour les applications en ligne.  
-Elle permet la gestion des **produits, utilisateurs, commandes et paiements**, tout en respectant les meilleures pratiques de développement (**SOLID, Clean Code, OWASP**).  
+Cette API e-commerce développée en **Java 17** avec **Spring Boot** fournit une solution **robuste,
+sécurisée et évolutive** pour les applications en ligne.  Elle permet la gestion des **produits,
+utilisateurs, commandes et paiements**, tout en respectant les meilleures pratiques 
+de développement (**SOLID, Clean Code, OWASP**).  
 
----
 
 ##  Fonctionnalités principales  
 -  **Sécurité avancée** : authentification et autorisation via **JWT/OAuth2**  
@@ -16,7 +16,6 @@ Elle permet la gestion des **produits, utilisateurs, commandes et paiements**, t
 -  **Paiements** : intégration avec des services tiers (Stripe/PayPal)  
 -  **Architecture scalable** prête pour le déploiement cloud  
 
----
 
 ##  Stack technique  
 | Technologie | Utilisation |
