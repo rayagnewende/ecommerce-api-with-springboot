@@ -1,61 +1,45 @@
-🛒 E-commerce API – Spring Boot
+#  API RESTful E-commerce — Java Spring Boot  
 
- Description
+---
 
-E-commerce API développée avec Spring Boot permettant la gestion des utilisateurs, produits, commandes et paiements.
-L’objectif est de fournir une solution robuste, sécurisée et extensible pour la gestion d’une boutique en ligne.
+##  Description  
+Cette API e-commerce développée en **Java 17** avec **Spring Boot** fournit une solution **robuste, sécurisée et évolutive** pour les applications en ligne.  
+Elle permet la gestion des **produits, utilisateurs, commandes et paiements**, tout en respectant les meilleures pratiques de développement (**SOLID, Clean Code, OWASP**).  
 
- Fonctionnalités principales
+---
 
- 
-✅ Gestion des utilisateurs (inscription, connexion, rôles, JWT Auth)
-✅ Gestion des produits (CRUD, catégories, recherche, filtres)
-✅ Gestion du panier et des commandes
-✅ Intégration de paiement (ex: Stripe ou PayPal)
-✅ Documentation interactive avec Swagger / OpenAPI
-✅ Séparation claire : DTOs, Services, Repositories
-✅ Tests unitaires et d’intégration avec JUnit + Mockito
+##  Fonctionnalités principales  
+-  **Sécurité avancée** : authentification et autorisation via **JWT/OAuth2**  
+-  **Utilisateurs & rôles** : inscription, connexion, gestion admin/client  
+-  **Produits** : création, mise à jour, suppression, consultation  
+-  **Commandes** : gestion du panier, validation, suivi  
+-  **Paiements** : intégration avec des services tiers (Stripe/PayPal)  
+-  **Architecture scalable** prête pour le déploiement cloud  
 
- Technologies utilisées : 
- 
-Backend : Spring Boot 3, Spring Data JPA, Spring Security
-Base de données : PostgreSQL (ou MySQL)
-ORM : Hibernate
-Gestion des dépendances : Maven
-Logs : SLF4J + Logback
-Tests : JUnit 5, Mockito, Testcontainers
-Containerisation : Docker, Docker Compose
-CI/CD : GitHub Actions
+---
 
-📂 Structure du projet
+##  Stack technique  
+| Technologie | Utilisation |
+|-------------|-------------|
+|  **Java 17** | Langage principal |
+|  **Spring Boot** | Framework back-end |
+|  **Spring Security + JWT/OAuth2** | Sécurisation |
+|  **PostgreSQL/MySQL** | Base de données |
+|  **JUnit & Mockito** | Tests unitaires |
+|  **Maven/Gradle** | Build & gestion des dépendances |
+|  **Swagger / OpenAPI** | Documentation API |
 
-ecommerce-api/
- ├── src/main/java/com/example/ecommerce/
- │    ├── config/    # Endpoints REST
- │    ├── controller/       # Logique métier
- │    ├── exceptions/    
- │    ├── model/         # Entités JPA
- │    ├── payload/           # Objets de transfert
- │    ├── repository/        # Configurations (sécurité, swagger, etc.)
- │    ├── service/        
- │    └── RealEcomApplication.java
- │
- ├── src/main/resources/
- │    ├── application.properties.yml    # Configuration
- │    └── static/ , templates/ 
- │
- ├── src/test/java/...       # Tests unitaires & intégration
- ├── pom.xml                 # Dépendances Maven
- └── README.md
+---
 
- 
-Installation et exécution
+##  Installation & Exécution  
 
-1. Prérequis
+```bash
+# Cloner le projet
+git clone https://github.com/ton-profil/ton-repo.git
 
-Java 17+
-Maven 3+
-PostgreSQL ou MySQL installé (ou Docker)
-3. Cloner le projet
-git clone https://github.com/<ton-username>/ecommerce-api.git
-cd ecommerce-api
+# Accéder au dossier
+cd ton-repo
+
+# Lancer l'application
+./mvnw spring-boot:run
+
