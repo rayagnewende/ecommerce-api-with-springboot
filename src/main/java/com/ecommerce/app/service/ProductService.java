@@ -1,4 +1,11 @@
 package com.ecommerce.app.service;
 
+import com.ecommerce.app.model.Product;
+import com.ecommerce.app.payload.ProductDTO;
+import com.ecommerce.app.payload.ProductResponse;
+
 public interface ProductService {
+    ProductDTO addProduct(Product product, Long categoryId);
+
+    ProductResponse getAllProducts();
 }
