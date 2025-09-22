@@ -22,9 +22,22 @@ public class ProductController {
          System.out.println(productDTO);
          return new ResponseEntity<>(productDTO, HttpStatus.CREATED);
     }
+    @GetMapping("/public/categories/{categoryId}/products")
+    public ResponseEntity<ProductResponse> searchProductsByCategory(@PathVariable Long categoryId){
+        ProductResponse products = productService.findByCategoryOrderByPriceAsc(categoryId);
+
+        return new ResponseEntity<>(products, HttpStatus.OK);
+
+    }
     @GetMapping("/public/products")
     public ResponseEntity<ProductResponse> getAllProducts(){
        ProductResponse products =  productService.getAllProducts();
         return new ResponseEntity<>(products, HttpStatus.OK);
     }
+    @GetMapping("/public/products/keywords/{keyword}")
+    public ResponseEntity<ProductResponse> searchProductsByKeyword(@PathVariable String keyword) {
+        ProductResponse products =  productService.findByProductNameLikeIgnoreCase(keyword);
+        return new ResponseEntity<>(products, HttpStatus.OK);
+    }
+
 }

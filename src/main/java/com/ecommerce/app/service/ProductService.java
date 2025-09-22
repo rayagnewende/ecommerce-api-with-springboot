@@ -8,4 +8,8 @@ public interface ProductService {
     ProductDTO addProduct(Product product, Long categoryId);
 
     ProductResponse getAllProducts();
+
+    ProductResponse findByCategoryOrderByPriceAsc(Long categoryId);
+
+    ProductResponse findByProductNameLikeIgnoreCase(String keyword);
 }

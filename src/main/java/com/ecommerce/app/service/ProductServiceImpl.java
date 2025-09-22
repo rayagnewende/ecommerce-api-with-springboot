@@ -50,4 +50,33 @@ public class ProductServiceImpl implements ProductService{
         return products;
     }
 
+    @Override
+    public ProductResponse findByCategoryOrderByPriceAsc(Long categoryId) {
+        Category category =  categoryRepository.findById(categoryId)
+                .orElseThrow( () -> new ResourceNotFoundException("Category", "Category", categoryId));
+
+        List<Product> listOfProductsFromCategory = productRepository.findByCategoryOrderByPriceAsc(category);
+        List<ProductDTO> convertProducts = (List<ProductDTO>) listOfProductsFromCategory.stream()
+                .map( product  -> modelMapper.map(product,ProductDTO.class))
+                .toList();
+
+        ProductResponse products = new ProductResponse();
+        products.setContent(convertProducts);
+
+        return products;
+    }
+
+    @Override
+    public ProductResponse findByProductNameLikeIgnoreCase(String keyword) {
+        List<Product> productsListByKeywords = productRepository.findByProductNameLikeIgnoreCase("%" + keyword + "%");
+        List<ProductDTO> convertProducts = (List<ProductDTO>) productsListByKeywords.stream()
+                .map( product  -> modelMapper.map(product,ProductDTO.class))
+                .toList();
+
+        ProductResponse products = new ProductResponse();
+        products.setContent(convertProducts);
+
+        return products;
+    }
+
 }
