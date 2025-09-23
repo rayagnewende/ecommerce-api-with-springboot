@@ -12,4 +12,8 @@ public interface ProductService {
     ProductResponse findByCategoryOrderByPriceAsc(Long categoryId);
 
     ProductResponse findByProductNameLikeIgnoreCase(String keyword);
+
+    ProductDTO updateProduct(Long productId, Product product);
+
+    ProductDTO deleteProduct(Long productId);
 }

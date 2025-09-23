@@ -4,6 +4,7 @@ import com.ecommerce.app.model.Product;
 import com.ecommerce.app.payload.ProductDTO;
 import com.ecommerce.app.payload.ProductResponse;
 import com.ecommerce.app.service.ProductService;
+import org.apache.coyote.Response;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -38,6 +39,18 @@ public class ProductController {
     public ResponseEntity<ProductResponse> searchProductsByKeyword(@PathVariable String keyword) {
         ProductResponse products =  productService.findByProductNameLikeIgnoreCase(keyword);
         return new ResponseEntity<>(products, HttpStatus.OK);
+    }
+    @PutMapping("/admin/products/{productId}")
+    public ResponseEntity<ProductDTO> updateProduct(@PathVariable Long productId, @RequestBody Product product){
+        ProductDTO updatedProduct = productService.updateProduct(productId, product);
+        return new ResponseEntity<>(updatedProduct, HttpStatus.OK);
+    }
+
+    @DeleteMapping("/admin/products/{productId}")
+    public ResponseEntity<ProductDTO> deleteProduct(@PathVariable Long productId){
+        ProductDTO deletedProduct = productService.deleteProduct(productId);
+        return new ResponseEntity<>(deletedProduct, HttpStatus.OK);
+
     }
 
 }

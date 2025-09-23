@@ -79,4 +79,30 @@ public class ProductServiceImpl implements ProductService{
         return products;
     }
 
+    @Override
+    public ProductDTO updateProduct(Long productId, Product product) {
+        Product existingProduct = productRepository.findById(productId)
+                                  .orElseThrow( () -> new ResourceNotFoundException("Product", "productId", productId));
+
+        existingProduct.setProductName(product.getProductName());
+        existingProduct.setDescription(product.getDescription());
+        existingProduct.setDiscount(product.getDiscount());
+        existingProduct.setPrice(product.getPrice());
+        existingProduct.setQuantity(product.getQuantity());
+        existingProduct.setSpecialPrice(product.getSpecialPrice());
+
+
+        Product saveProduct = productRepository.save(existingProduct);
+        return modelMapper.map(saveProduct, ProductDTO.class);
+    }
+
+    @Override
+    public ProductDTO deleteProduct(Long productId) {
+        Product existingProduct = productRepository.findById(productId)
+                .orElseThrow( () -> new ResourceNotFoundException("Product", "productId", productId));
+
+        productRepository.deleteById(productId);
+       return modelMapper.map(existingProduct, ProductDTO.class);
+    }
+
 }
