@@ -25,14 +25,17 @@ public class ProductServiceImpl implements ProductService{
 
     @Autowired
     ProductRepository productRepository ;
+
     @Autowired
     CategoryRepository categoryRepository ;
+
     @Autowired
    private  ModelMapper modelMapper ;
+
     @Autowired
     FileService fileService;
 
-    @Value("${projet.images}")
+    @Value("${project.images}")
     private String path ;
 
     @Override
